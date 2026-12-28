@@ -1,4 +1,5 @@
 const featured=[
+["VoiceBridge Desktop","voicebridge-ai","Dub English videos into Macedonian on your computer. Edit the translation, adjust each speaker’s timing, and export a dubbed MP4, a WAV track, and SRT subtitles."],
 ["Neural Networks 3D","neural-networks-3d","Explore seven neural networks in 3D. Step through backpropagation, follow training across a loss landscape, and test a model with a hand-drawn digit. Requires WebGL.","https://neural-networks-3d-new.vercel.app/"],
 ["VisionShift AI","visionshift-ai","WebGL live camera filters, video recording, manual WebRTC signaling and optional PyTorch neural style worker with authenticated access. Prototype; trained weights and device validation required.","https://visionshift-ai.vercel.app/"],
 ["VoiceShift AI","voiceshift-ai","Browser and Android microphone DSP prototype with eight pitch/echo presets, AudioWorklet, waveform and browser recording. Neural voice conversion is not implemented.","https://voiceshift-ai.vercel.app/"],
@@ -46,7 +47,8 @@ function addCovers(sheet,columns,tiles) {
     });
   });
 }
-addCovers('neural-networks-3d',1,[['neural-networks-3d','Machine learning']]);
+artwork.set('voicebridge-ai',{sheet:'voicebridge-ai',category:'AI dubbing',width:1903,height:826});
+artwork.set('neural-networks-3d',{sheet:'neural-networks-3d',category:'Machine learning',width:1902,height:827});
 addCovers('featured',3,[
   ['visionshift-ai','Computer vision'],['voiceshift-ai','Voice processing'],['Audio-recognition','Deep learning'],
   ['react-native-gaussian-splat-viewer','3D rendering'],['Suburbia','Location search'],['ChaseTheGame','3D game'],
@@ -115,10 +117,10 @@ function createCard(entry) {
     img.alt='';
     img.loading=featured.includes(entry)?'eager':'lazy';
     img.decoding='async';
-    if(art.columns===1) {
+    if(!art.columns) {
       cover.classList.add('single');
-      img.width=1902;
-      img.height=827;
+      img.width=art.width;
+      img.height=art.height;
     } else {
       img.width=1774;
       img.height=887;
@@ -139,7 +141,7 @@ function createCard(entry) {
   title.append(link(url || demo,name));
   const actions=element('div','actions');
   if(publicSource) {
-    const repoLink=link(url,'GitHub','repo');
+    const repoLink=link(url,demo?'GitHub':'View on GitHub','repo');
     repoLink.setAttribute('aria-label',name+' on GitHub');
     repoLink.prepend(icon('git'));
     actions.append(repoLink);
