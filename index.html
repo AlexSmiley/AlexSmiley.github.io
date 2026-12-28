@@ -1,51 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AlexSmiley — GitHub Project Portfolio</title>
-<meta name="description" content="Software engineering portfolio: backend, artificial intelligence, computer vision, 3D rendering and data structures projects.">
-<style>
-:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17233d;background:#f5f7fb}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:36px 24px 70px}.hero{background:linear-gradient(115deg,#15264a,#365a9f);color:white;padding:46px 42px;border-radius:22px}.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 12px}.hero p{max-width:690px;line-height:1.6;color:#e2ebff}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.links a{border:1px solid #a8bcdf;padding:11px 18px;border-radius:10px;color:white;text-decoration:none;font-weight:600}.links a:hover{background:#ffffff18}.stats{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 36px}.stat{background:white;border:1px solid #e0e6f0;padding:16px 25px;border-radius:12px;min-width:150px}.stat strong{display:block;font-size:27px}.stat span{font-size:13px;color:#64748b}h2{font-size:26px;margin:40px 0 12px}.intro{color:#64748b;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:17px}.card{background:white;border:1px solid #e0e6f0;border-radius:15px;padding:21px;display:flex;flex-direction:column;min-height:204px;box-shadow:0 3px 14px #102b5010}.card.featured{border-color:#8eafe9}.card h3{font-size:19px;margin:0 0 10px}.card h3 a{color:#1d3d77;text-decoration:none}.card p{font-size:14px;line-height:1.65;color:#526179;flex:1;margin:0 0 16px}.actions{display:flex;gap:14px;flex-wrap:wrap}.actions a{font-size:13px;color:#1857b4;font-weight:700;text-decoration:none}.actions a:hover{text-decoration:underline}.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#507bb5;font-weight:700;margin-bottom:11px}.foot{color:#78869b;font-size:13px;text-align:center;margin-top:46px}@media(max-width:600px){main{padding:16px 14px 36px}.hero{padding:28px 22px}.stat{flex:1;min-width:120px}}@media print{body{background:white}.card{break-inside:avoid;box-shadow:none}.hero{background:#15264a!important;print-color-adjust:exact}}
-</style></head>
-<body><main><header class="hero"><h1>Software Engineering Portfolio</h1><p>AlexSmiley · Java, Python, Full-Stack Development, Artificial Intelligence, Computer Vision, 3D Graphics and Algorithms. Explore selected software projects, research, upstream resources and web demos.</p><nav class="links"><a href="https://github.com/AlexSmiley" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a><a href="https://www.linkedin.com/in/aleksandar-pavleski/" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a></nav></header>
-<section class="stats"><div class="stat"><strong>29</strong><span>GitHub projects</span></div><div class="stat"><strong>16</strong><span>Vercel demos documented</span></div><div class="stat"><strong>12</strong><span>Additional repositories</span></div></section>
-<h2>Featured Projects</h2><p class="intro">Selected projects in preferred order. Some demos require authentication or a separately configured backend; source access may vary.</p><div class="grid" id="featured"></div>
-<h2>More Projects with Web Demos</h2><div class="grid" id="demos"></div>
-<h2>Additional GitHub Projects</h2><div class="grid" id="additional"></div>
-<footer class="foot">Updated 17 Dec 2026 · © 2026 · AlexSmiley · <a href="https://github.com/AlexSmiley">GitHub</a> · <a href="https://www.linkedin.com/in/aleksandar-pavleski/">LinkedIn</a></footer></main>
-<script>
-const featured=[
-["VisionShift AI","visionshift-ai","WebGL live camera filters, video recording, manual WebRTC signaling and optional PyTorch neural style worker with authenticated access. Prototype; trained weights and device validation required.","https://visionshift-ai.vercel.app/"],
-["VoiceShift AI","voiceshift-ai","Browser and Android microphone DSP prototype with eight pitch/echo presets, AudioWorklet, waveform and browser recording. Neural voice conversion is not implemented.","https://voiceshift-ai.vercel.app/"],
-["Audio Recognition","Audio-recognition","Deep-learning musical instrument classifier using Python and audio signal analysis. Identifies piano, trumpet, xylophone, drums and violin.","https://audio-recognition-acme-fdd1.vercel.app/"],
-["React Native Gaussian Splat Viewer","react-native-gaussian-splat-viewer","React Native/Expo Android and iOS viewer with offline WebGL, Gaussian PLY, binary SPLAT and standard point-cloud PLY imports. Browser demo supports local files without upload.","https://react-native-gaussian-splat-viewer.vercel.app/"],
-["Suburbia","Suburbia","Australian suburb and postcode lookup application with Java Spring Boot, Node.js and React implementations.","https://suburbia-eta.vercel.app/"],
-["Chase The Game","ChaseTheGame","Multiplayer 3D chase game originally built with Java/JOGL and extended with a WebGL browser edition.","https://chasethegame-webgl.vercel.app/"],
-["Stadium","stadium","3D football stadium visualization originally built with C/OpenGL and modernized for the browser using WebGL.","https://stadium-webgl.vercel.app/"],
-["DISOMAT Tersus","disomat-tersus","Industrial weighing application using C#/.NET, Windows Forms and TCP/IP hardware integration."],
-["RoboL Compiler","compiler","Educational compiler for a Macedonian-keyword programming language, with a robot-world simulator and Node.js frontend.","https://compiler-iota-mauve.vercel.app/"]];
-const demos=[
-["Highcharts","highcharts","Data visualization examples combining JavaFX chart samples with a modern web dashboard.","https://highcharts-rust.vercel.app/"],
-["Bus Station Management","bus_station","Bus station management system for routes, schedules and ticketing, modernized from a Java desktop application.","https://bus-station-seven.vercel.app/"],
-["Web Scrapers","scrapers","Python scraping tools for property, automotive and classified listings, with a React dashboard.","https://scrapers-phi.vercel.app/"],
-["Unicode AVL Trie","unicode-avl-trie","Unicode dictionary implementation in C combining trie traversal with AVL-balanced character branches.","https://unicode-avl-trie-web.vercel.app/"],
-["Keras Gaussian Splatting","keras-gaussian-splatting","Experimental TensorFlow/Keras image and video reconstruction, YouTube ingestion, PLY/SPLAT export and authenticated Vercel proxy. Requires a separately configured worker.","https://keras-gaussian-splatting.vercel.app/"],
-["StreetSplat AI","streetsplat-ai","Authorized photos or MP4 to Gaussian PLY using COLMAP and Nerfstudio Splatfacto, with Google Maps location metadata, persistent job status and authenticated GPU worker.","https://streetsplat-ai-acme-fdd1.vercel.app/"],
-["YouTube Splat AI","youtube-splat-ai","React/Vite video-to-3D reconstruction studio with FastAPI GPU worker, FFmpeg, COLMAP, Splatfacto and experimental Keras rendering; cached processing, progress tracking and PLY export. Requires a separate GPU worker.","https://youtube-splat-ai.vercel.app/"],
-["PhotonLogic","photonlogic","Experimental all-optical computing research and React modeling dashboard exploring optical logic, regeneration and nanocavity switching. Hardware and native 3D validation remain outstanding.","https://photonlogic.vercel.app/"]];
-const additional=[
-["TreeLogic","treelogic","C++23 V0.5 experimental bit-level tries, adaptive radix and Patricia trees, RGB octrees and spatial quadtrees with exact lookup, lossless image reconstruction and local benchmark lab."],
-["MacedonianVoice AI","macedonianvoice-ai","V0.3 Macedonian text front-end for normalization, stress, accentual units and phonetic analysis, with eSpeak NG baseline synthesis. Neural training and linguistic validation remain outstanding."],
-["Freefall (upstream project)","freefall","Upstream macOS voice and screen agent by walidboulanouar with model-provider support, dry-run mode and safety-gated desktop interaction."],
-["DashSplat","dashsplat","Transforms multi-camera driving footage into reconstructed 3D driving environments using Gaussian splatting and generative rendering."],
-["DopplerTrack","dopplertrack","Acoustic geolocation research analyzing aircraft propeller Doppler signatures and flight data."],
-["SkyTrace","skytrace-doppler-geolocation","Interactive acoustic geolocation research workstation combining Doppler signal processing and ADS-B trajectories."],
-["BeamNG.Earth","BeamNG.Earth","Upstream-derived BeamNG.drive terrain-streaming project featuring real elevation, satellite imagery, Earth curvature and distance-based detail. Original project: TecnaGamer/BeamNG.Earth."],
-["C Dictionary","c-dictionary","Custom C-language dictionary focused on word storage, lookup and efficient data structures."],
-["Produce-Consume","produce-consume","Java messaging demonstration with Apache Camel and JMS producer-consumer patterns."],
-["English Words","english-words","English vocabulary dataset for dictionaries, spell checking, autocomplete and NLP."],
-["English Dictionary Dataset","english-dictionary-dataset","English vocabulary collection supporting text, JSON and trie-oriented dictionary applications."],
-["Wordlist","wordlist","Upstream English Speller Database resource for spell-checking and dictionary processing."]];
-function render(items,id,featuredFlag=false){const host=document.getElementById(id);for(const [name,repo,desc,demo] of items){const card=document.createElement("article");card.className="card"+(featuredFlag?" featured":"");const tag=featuredFlag?'<div class="tag">Featured project</div>':"";card.innerHTML=tag+'<h3><a href="https://github.com/AlexSmiley/'+encodeURIComponent(repo)+'" target="_blank" rel="noopener noreferrer"></a></h3><p></p><div class="actions"><a href="https://github.com/AlexSmiley/'+encodeURIComponent(repo)+'" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>';card.querySelector("h3 a").textContent=name;card.querySelector("p").textContent=desc;if(demo){let a=document.createElement("a");a.href=demo;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open Vercel demo ↗";card.querySelector(".actions").append(a)}host.append(card)}}
-render(featured,"featured",true);render(demos,"demos");render(additional,"additional");
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aleksandar Pavleski — Software Engineer · AlexSmiley</title>
+  <meta name="description" content="Explore Aleksandar Pavleski’s software projects in backend engineering, AI, computer vision and 3D graphics, with GitHub repositories and web demos.">
+  <meta name="theme-color" content="#0b0c12">
+  <meta property="og:title" content="Aleksandar Pavleski — Software Engineer">
+  <meta property="og:image" content="https://alexsmiley.github.io/assets/range.webp">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/space-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/range.webp" as="image">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
+</head>
+<body id="overview">
+<a href="#projects" class="skip">Skip to projects</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m9-1h9" stroke-width="2.4"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 .95-5 4.97 1.16 7L12 18l-6.26 3.32 1.16-7-5-4.97 7-.95Z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.25M3 12h.25M3 19h.25" stroke-width="2.2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6c0-1 1-2 2-2h5l2 3h7c1 0 2 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56l-.01-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18A11 11 0 0 1 12 6.34c.98.01 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.09c0 4.43-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14l-.01 3.15c0 .31.21.68.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM4.5 9.35h3.1V19.5H4.5Zm1.56-5a1.82 1.82 0 1 1 0 3.64 1.82 1.82 0 1 1 0-3.64Zm3.64 5h3v1.4h.04c.42-.8 1.44-1.67 2.98-1.67 3.19 0 3.78 2.09 3.78 4.83v5.59h-3.12v-4.95c0-1.18-.02-2.7-1.65-2.7-1.64 0-1.9 1.29-1.9 2.61v5.04H9.7Z"/></symbol>
+  <symbol id="vercel" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2 24 22H0Z"/></symbol>
+</svg>
+<header id="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" width="42" height="34" alt="">AlexSmiley</a>
+    <nav class="glass" aria-label="Portfolio">
+      <a href="#overview" aria-current="location"><svg><use href="#home"/></svg>Overview</a>
+      <a href="#projects"><svg><use href="#tiles"/></svg>Projects</a>
+      <a href="#about"><svg><use href="#user"/></svg>About</a>
+    </nav>
+    <div class="tools">
+      <span class="location"><svg><use href="#web"/></svg><span id="zone">CET</span></span>
+      <time id="clock" aria-label="Central European time"></time>
+      <button class="glass adjust" id="settings" title="Appearance" aria-label="Appearance" aria-controls="preferences" aria-expanded="false"><svg><use href="#tune"/></svg></button>
+      <div class="glass" id="preferences" hidden>
+        <div class="pref-head"><strong>Appearance</strong><button id="closeSettings" aria-label="Close appearance options"><svg><use href="#close"/></svg></button></div>
+        <div class="swatches" role="group" aria-label="Color theme">
+          <button data-color="copper" aria-pressed="true">Copper</button>
+          <button data-color="violet" aria-pressed="false">Violet</button>
+          <button data-color="mint" aria-pressed="false">Mint</button>
+        </div>
+        <label class="motion">Landscape motion <input type="checkbox" id="motion"></label>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="landscape" aria-hidden="true">
+      <div class="mountains"></div>
+      <canvas id="stars"></canvas>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="role"><svg><use href="#terminal"/></svg> Software Engineer</div>
+        <h1 id="name">Aleksandar<br><span>Pavleski</span></h1>
+        <p>I build backend systems, AI applications, and interactive 3D experiences.</p>
+        <div class="social">
+          <a class="glass" href="https://github.com/AlexSmiley" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a>
+          <a class="glass" href="https://www.linkedin.com/in/aleksandar-pavleski/" target="_blank" rel="noopener noreferrer"><svg><use href="#in"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="stats glass" role="group" aria-label="Browse projects">
+        <a href="#projects" data-scope="all"><svg><use href="#box"/></svg><b id="allCount">29</b><span>Projects</span></a>
+        <a href="#projects" data-scope="web"><svg><use href="#web"/></svg><b id="webCount">16</b><span>Web demos</span></a>
+        <a href="#projects" data-scope="featured"><svg><use href="#star"/></svg><b id="featuredCount">9</b><span>Featured</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap work" id="projects" aria-labelledby="work-heading">
+    <div class="toolbar">
+      <h2 id="work-heading"><svg><use href="#layers"/></svg><span>Featured Projects</span></h2>
+      <div class="controls">
+        <div class="searchbox">
+          <svg><use href="#search"/></svg>
+          <input type="search" id="query" aria-label="Search all projects" placeholder="Search projects" spellcheck="false" autocomplete="off" aria-keyshortcuts="/">
+          <kbd>/</kbd>
+          <button id="clear" aria-label="Clear search" hidden><svg><use href="#close"/></svg></button>
+        </div>
+        <div class="view-switch" role="group" aria-label="Project layout">
+          <button type="button" data-view="grid" title="Grid view" aria-pressed="true" aria-label="Grid view"><svg><use href="#tiles"/></svg></button>
+          <button type="button" data-view="list" title="List view" aria-pressed="false" aria-label="List view"><svg><use href="#list"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="filterbar" hidden><span id="result" role="status"></span><button class="clear-filter">Show all projects</button></div>
+    <div id="groups"></div>
+    <noscript>See all project repositories on <a href="https://github.com/AlexSmiley?tab=repositories">GitHub</a>.</noscript>
+    <p class="note">Some demos require sign-in or a separately configured backend. Repository access may vary.</p>
+  </section>
+  <section id="about" class="wrap" aria-labelledby="bio">
+    <h2 id="bio"><svg><use href="#user"/></svg>About me</h2>
+    <div class="bio-body">
+      <p>I’m Aleksandar Pavleski. I use Java, Spring Boot, and Python to build backend systems. My projects here explore how software can recognize sounds, process camera feeds, and turn images into 3D scenes.</p>
+      <div class="social">
+        <a class="glass" href="https://github.com/AlexSmiley" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a>
+        <a class="glass" href="https://www.linkedin.com/in/aleksandar-pavleski/" target="_blank" rel="noopener noreferrer"><svg><use href="#in"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Aleksandar Pavleski</span><a href="#overview">Back to top</a></footer>
+</body>
+</html>
