@@ -1,4 +1,5 @@
 const featured=[
+["Neural Networks 3D","neural-networks-3d","Explore seven neural networks in 3D. Step through backpropagation, follow training across a loss landscape, and test a model with a hand-drawn digit. Requires WebGL.","https://neural-networks-3d-new.vercel.app/"],
 ["VisionShift AI","visionshift-ai","WebGL live camera filters, video recording, manual WebRTC signaling and optional PyTorch neural style worker with authenticated access. Prototype; trained weights and device validation required.","https://visionshift-ai.vercel.app/"],
 ["VoiceShift AI","voiceshift-ai","Browser and Android microphone DSP prototype with eight pitch/echo presets, AudioWorklet, waveform and browser recording. Neural voice conversion is not implemented.","https://voiceshift-ai.vercel.app/"],
 ["Audio Recognition","Audio-recognition","Deep-learning musical instrument classifier using Python and audio signal analysis. Identifies piano, trumpet, xylophone, drums and violin.","https://audio-recognition-acme-fdd1.vercel.app/"],
@@ -45,6 +46,7 @@ function addCovers(sheet,columns,tiles) {
     });
   });
 }
+addCovers('neural-networks-3d',1,[['neural-networks-3d','Machine learning']]);
 addCovers('featured',3,[
   ['visionshift-ai','Computer vision'],['voiceshift-ai','Voice processing'],['Audio-recognition','Deep learning'],
   ['react-native-gaussian-splat-viewer','3D rendering'],['Suburbia','Location search'],['ChaseTheGame','3D game'],
@@ -102,20 +104,28 @@ function link(url,text,cls) {
 function createCard(entry) {
   const [name,repo,description,demo]=entry;
   const art=artwork.get(repo);
-  const url='https://github.com/AlexSmiley/'+encodeURIComponent(repo);
+  // Visitors can use the public demo without access to the private source.
+  const publicSource=repo!=='neural-networks-3d';
+  const url=publicSource?'https://github.com/AlexSmiley/'+encodeURIComponent(repo):null;
   const article=element('article','card');
   if(art) {
     const cover=link(demo || url,'','cover');
     const tile=element('span','art');
     const img=element('img');
     img.alt='';
-    img.loading=art.sheet==='featured'?'eager':'lazy';
+    img.loading=featured.includes(entry)?'eager':'lazy';
     img.decoding='async';
-    img.width=1774;
-    img.height=887;
-    // A small bleed around each tile keeps adjacent panels out at all sizes.
-    img.style.width=art.columns*102+'%';
-    img.style.translate=(-100*art.x)+'% '+(-100*art.y)+'%';
+    if(art.columns===1) {
+      cover.classList.add('single');
+      img.width=1902;
+      img.height=827;
+    } else {
+      img.width=1774;
+      img.height=887;
+      // A small bleed around each tile keeps adjacent panels out at all sizes.
+      img.style.width=art.columns*102+'%';
+      img.style.translate=(-100*art.x)+'% '+(-100*art.y)+'%';
+    }
     img.src='assets/'+art.sheet+'.webp';
     tile.append(img);
     if(art.sheet==='featured')cover.classList.add('wide');
@@ -126,14 +136,16 @@ function createCard(entry) {
   }
   const body=element('div','card-body');
   const title=element('h3');
-  title.append(link(url,name));
+  title.append(link(url || demo,name));
   const actions=element('div','actions');
-  const repoLink=link(url,'GitHub','repo');
-  repoLink.setAttribute('aria-label',name+' on GitHub');
-  repoLink.prepend(icon('git'));
-  actions.append(repoLink);
+  if(publicSource) {
+    const repoLink=link(url,'GitHub','repo');
+    repoLink.setAttribute('aria-label',name+' on GitHub');
+    repoLink.prepend(icon('git'));
+    actions.append(repoLink);
+  }
   if(demo) {
-    const demoLink=link(demo,'Vercel demo','demo');
+    const demoLink=link(demo,publicSource?'Vercel demo':'Open Vercel demo','demo');
     demoLink.setAttribute('aria-label',name+' on Vercel');
     demoLink.prepend(icon('vercel'));
     actions.append(demoLink);
@@ -170,6 +182,7 @@ function render(){
       content.append(h);
     }
     const grid=element('div','grid');
+    if(!searching&&items[0]===featured[0]&&scope!=='web')grid.classList.add('has-lead');
     for(const entry of items) grid.append(cards.get(entry));
     content.append(grid);
   }
@@ -207,14 +220,13 @@ $$('[data-view]').forEach(button=>button.onclick=()=>{
 layout(read('view')==='list'?'list':'grid');
 render();
 
-// Show the current section even when the last section is shorter than the screen.
+// Keep navigation in sync with the last visible section.
 const bar=$('#bar'), navLinks=$$('nav a');
 let selected;
 function alignBar() {
   bar.classList.toggle('pinned',window.scrollY>35);
-  const next=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3 ||
-    $('#about').getBoundingClientRect().top<window.innerHeight*.4
-    ? '#about' : work.getBoundingClientRect().top<bar.offsetHeight+55?'#projects':'#overview';
+  const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3;
+  const next=atEnd||work.getBoundingClientRect().top<bar.offsetHeight+55?'#projects':'#overview';
   if(next===selected)return;
   selected=next;
   navLinks.forEach(a=>a.hash===next?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
