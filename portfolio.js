@@ -33,7 +33,43 @@ const additional=[
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
-const projectAreas = ['Computer vision','Voice processing','Deep learning','3D rendering','Location search','3D game','WebGL','Industrial software','Compiler design'];
+// Each row identifies a tile in an artwork sheet by repository, independent
+// of the current section and display order. Tiles are numbered from top left.
+const artwork = new Map();
+function addCovers(sheet,columns,tiles) {
+  tiles.forEach(([repo,category],i)=>{
+    artwork.set(repo,{
+      sheet,category,columns,
+      x: (i%columns+.5)/columns,
+      y: (Math.floor(i/columns)+.5)/columns
+    });
+  });
+}
+addCovers('featured',3,[
+  ['visionshift-ai','Computer vision'],['voiceshift-ai','Voice processing'],['Audio-recognition','Deep learning'],
+  ['react-native-gaussian-splat-viewer','3D rendering'],['Suburbia','Location search'],['ChaseTheGame','3D game'],
+  ['stadium','WebGL'],['disomat-tersus','Industrial software'],['compiler','Compiler design']
+]);
+addCovers('data-tools',2,[
+  ['highcharts','Data visualization'],['bus_station','Transport'],
+  ['scrapers','Web scraping'],['unicode-avl-trie','Data structures']
+]);
+addCovers('imaging',2,[
+  ['keras-gaussian-splatting','Gaussian splatting'],['streetsplat-ai','Street mapping'],
+  ['youtube-splat-ai','Video to 3D'],['photonlogic','Optical computing']
+]);
+addCovers('systems',2,[
+  ['treelogic','Spatial indexing'],['macedonianvoice-ai','Speech synthesis'],
+  ['freefall','Desktop agent'],['dashsplat','3D reconstruction']
+]);
+addCovers('tracking',2,[
+  ['dopplertrack','Acoustic tracking'],['skytrace-doppler-geolocation','Flight tracking'],
+  ['BeamNG.Earth','Terrain streaming'],['c-dictionary','C programming']
+]);
+addCovers('language',2,[
+  ['produce-consume','Messaging'],['english-words','Vocabulary'],
+  ['english-dictionary-dataset','Language data'],['wordlist','Spell checking']
+]);
 const projects = [...featured,...demos,...additional];
 const withWeb = projects.filter(entry => entry[3]);
 $('#allCount').textContent=projects.length;
@@ -65,17 +101,27 @@ function link(url,text,cls) {
 }
 function createCard(entry) {
   const [name,repo,description,demo]=entry;
-  const index=featured.indexOf(entry);
+  const art=artwork.get(repo);
   const url='https://github.com/AlexSmiley/'+encodeURIComponent(repo);
   const article=element('article','card');
-  if(index>=0) {
+  if(art) {
     const cover=link(demo || url,'','cover');
-    const positions=['0.32%','50%','99.68%'];
-    cover.style.setProperty('--x',positions[index%3]);
-    cover.style.setProperty('--y',positions[Math.floor(index/3)]);
+    const tile=element('span','art');
+    const img=element('img');
+    img.alt='';
+    img.loading=art.sheet==='featured'?'eager':'lazy';
+    img.decoding='async';
+    img.width=1774;
+    img.height=887;
+    // A small bleed around each tile keeps adjacent panels out at all sizes.
+    img.style.width=art.columns*102+'%';
+    img.style.translate=(-100*art.x)+'% '+(-100*art.y)+'%';
+    img.src='assets/'+art.sheet+'.webp';
+    tile.append(img);
+    if(art.sheet==='featured')cover.classList.add('wide');
     cover.setAttribute('aria-label',name+(demo?' demo':' on GitHub'));
     cover.tabIndex=-1;
-    cover.append(element('span','type',projectAreas[index]));
+    cover.append(tile,element('span','type',art.category));
     article.append(cover);
   }
   const body=element('div','card-body');
@@ -106,7 +152,7 @@ function render(){
   const filtered=scope!=='all'||searching;
   const pool=scope==='web'?withWeb:scope==='featured'?featured:projects;
   const matches=pool.filter(entry=>{
-    const text=[...entry,projectAreas[featured.indexOf(entry)]].join(' ').toLowerCase();
+    const text=[...entry,artwork.get(entry[1])?.category].join(' ').toLowerCase();
     return words.every(word=>text.includes(word));
   });
   search.setAttribute('aria-label',scope==='web'?'Search web demos':scope==='featured'?'Search featured projects':'Search all projects');
