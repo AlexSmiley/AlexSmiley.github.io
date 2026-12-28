@@ -107,7 +107,7 @@ h2 svg{width:1.8rem;height:1.8rem;color:var(--accent)}
 .card:focus-within{border-color:var(--accent)}
 .cover{aspect-ratio:2;position:relative;display:block;overflow:hidden;isolation:isolate;background:#14151d}
 .cover.wide{aspect-ratio:2.34}
-.cover.single{aspect-ratio:2.3;background:#030306}
+.cover.single{aspect-ratio:var(--art-ratio,2.3);background:#030306}
 .cover.single .art img{inset:0;width:100%;height:100%;object-fit:cover}
 @media screen and (min-width:62.01rem){
   .work:not(.list) .has-lead{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -118,7 +118,7 @@ h2 svg{width:1.8rem;height:1.8rem;color:var(--accent)}
 @media screen and (min-width:39.01rem) and (max-width:62rem){
   .work:not(.list) .has-lead>.card:first-child{grid-column:1/-1}
 }
-.single+.card-body .actions a{color:var(--accent);font-weight:700}
+.single+.card-body .actions a:only-child{color:var(--accent);font-weight:700}
 .cover:focus-visible{outline-offset:-4px}
 .art{position:absolute;inset:0;z-index:-1;overflow:hidden;transition:transform .55s cubic-bezier(.18,.7,.15,1)}
 .art img{display:block;position:absolute;top:50%;left:50%;height:auto;max-width:none;pointer-events:none}

@@ -39,7 +39,9 @@ const $$ = selector => Array.from(document.querySelectorAll(selector));
 // of the current section and display order. Tiles are numbered from top left.
 const artwork = new Map();
 function addCovers(sheet,columns,tiles) {
-  tiles.forEach(([repo,category],i)=>{
+  tiles.forEach((tile,i)=>{
+    if(!tile)return; // Keep tile positions when a cover moves to its own file.
+    const [repo,category]=tile;
     artwork.set(repo,{
       sheet,category,columns,
       x: (i%columns+.5)/columns,
@@ -49,9 +51,10 @@ function addCovers(sheet,columns,tiles) {
 }
 artwork.set('voicebridge-ai',{sheet:'voicebridge-ai',category:'AI dubbing',width:1903,height:826});
 artwork.set('neural-networks-3d',{sheet:'neural-networks-3d',category:'Machine learning',width:1902,height:827});
+artwork.set('ChaseTheGame',{sheet:'chase-maze',category:'3D maze game',width:1918,height:820});
 addCovers('featured',3,[
   ['visionshift-ai','Computer vision'],['voiceshift-ai','Voice processing'],['Audio-recognition','Deep learning'],
-  ['react-native-gaussian-splat-viewer','3D rendering'],['Suburbia','Location search'],['ChaseTheGame','3D game'],
+  ['react-native-gaussian-splat-viewer','3D rendering'],['Suburbia','Location search'],null,
   ['stadium','WebGL'],['disomat-tersus','Industrial software'],['compiler','Compiler design']
 ]);
 addCovers('data-tools',2,[
@@ -119,6 +122,7 @@ function createCard(entry) {
     img.decoding='async';
     if(!art.columns) {
       cover.classList.add('single');
+      cover.style.setProperty('--art-ratio',art.width+'/'+art.height);
       img.width=art.width;
       img.height=art.height;
     } else {
